@@ -1,0 +1,98 @@
+:root {
+    --brand-color: #183145;
+    --brand-shadow-color: #1831453a;
+    --brand-hover-color: #404a53;
+    --background: #ebe9ea;
+    --text-color: #f7f7f7;
+    --background-color: #f8f9fa;
+    --deco-color: #c59195;
+    --deco-hover-color: #b28689;
+    --nav-h: 56px;     /* 預設 navbar 高度 */
+    --foot-h: 56px; 
+}
+*{
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+nav{
+    background-color: var(--brand-color);
+}
+nav li:hover,.navbar .dropdown-item:hover,.nav-item:hover{
+    background-color: var( --brand-hover-color);
+}
+nav li a{
+    color: var(--text-color) !important;
+}
+.navbar-toggler,.navbar-toggler:hover,.navbar-toggler:focus,
+.toastBtn,.toastBtn:hover,.toastBtn:focus{
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+.dropdown-menu{
+    background-color: var(--brand-color) !important;
+    border: none !important;
+}
+.page-main{
+    min-height: calc(100vh - 60px);
+    padding-top: 56px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--background-color);
+}
+.ticketGroup{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ticketGroup p,.ticketList P{
+    margin: 5px;
+    padding: 0;
+}
+.ticketGroup button,.ticketList button{
+    width: 70%;
+    background-color: #dc0833;
+    outline: none;
+    border: none;
+}
+.ticketGroup button:hover,.ticketList button:hover{
+    background-color: #b5200d;
+}
+.ticket01{
+    padding: 10px 0;
+    background-color: #ffe28b;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.ticketList .ticket01{
+    background-color: #e0e4ed;
+}
+.ticket01::before,.ticket01::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    transform: translateY(-50%);
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background: var(--background-color);   /* 要與頁面底色一致 */
+    /*box-shadow: 0 0 0 2px #ffe28b inset;*/
+}
+.ticket01::before{ left:-15px; }   
+.ticket01::after { right:-15px; }  
+.hr_ticket{
+    margin-top: 10px; 
+  /* Sets the bottom margin to 10 pixels */
+    margin-bottom: 10px;
+    border-top: 3px dotted rgb(80, 79, 79);
+    width: 70%; /* Set a specific width, less than 100% */
+    margin: 0 auto;
+}
+footer{
+    height: 60px;
+}

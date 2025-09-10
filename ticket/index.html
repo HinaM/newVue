@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>優惠票券</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <link rel="stylesheet" href="../src/font.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://kit.fontawesome.com/9d0690b173.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="app">
+
+      
+      
+      <main class="page-main">
+        <nav class="navbar navbar-expand-lg fixed-top ">
+          <div class="container-fluid">
+            <a class="navbar-brand text-light" href="#">線上學習</a>
+        
+            
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                    aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars text-white"></i>
+            </button>
+        
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNavAltMarkup">
+              
+              <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="#">首頁</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">關於我們</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">課程一覽</a></li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" role="button"
+                     data-bs-toggle="dropdown" aria-expanded="false">
+                    用戶選單
+                  </a>
+                  
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-ticket me-2"></i>優惠票券</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-cart-shopping me-2"></i>購物車</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-right-to-bracket me-2"></i>帳號登入</a></li>
+                    
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+
+        <div class="container-fluid">
+          <div class="row d-flex align-items-center justify-content-center flex-column">
+
+            <div class="col-12 col-lg-10 mb-3 mt-5 text-center">
+              <h2>票券一覽</h2>
+            </div>
+
+            <hr class="col-12 col-lg-10 my-4">
+            <h3 class="text-center mb-3">新客優惠</h3>
+            <div class="ticketGroup col-12 col-lg-8 my-2 text-center">
+              <div class="col-12 col-md-8 ticket01">
+                <div>
+                  <p>新客限定折扣</p>
+                  <h2 class="fw-bold" style="color: #dc0833;">85 折</h2>
+                  
+                </div>
+                <hr class="hr_ticket">
+                <div>
+                  <h5 class="my-2">新會員限定折扣</h5>
+                  <h7 style="color: #7b7b7b;">適用全站85折（限用一次）<br>期限：無使用期限</h7>
+                </div>
+                
+                <button type="button" class="btn text-light my-2" @click="copyCode()"><i class="fa-solid fa-gift me-2"></i>領取</button>
+              </div>
+            </div>
+            <h3 class="text-center mt-3">其他優惠</h3>
+            <div class="ticketList col-12 col-lg-10 my-4 text-center">
+              
+              <!-- 用 row-cols + g-3 管間距 -->
+              <div class="row row-cols-1 row-cols-md-3 g-3">
+                <div class="col" v-for="(i,index) in ticketList" :key="index">
+                  <div class="ticket01 p-3">
+                    <p>折扣碼</p>
+                    <h2 class="fw-bold" style="color:#dc0833;">{{i.num}} 折</h2>
+                    <hr class="hr_ticket">
+                    <h5 class="my-2">{{i.title}}</h5>
+                    <small style="color:#7b7b7b;">{{i.text}}<br>期限：{{i.dl}}</small>
+                    <button type="button" class="btn text-light my-2" @click="copyCodeList(index)"><i class="fa-solid fa-gift me-2"></i>領取</button>
+                  </div>
+                </div>
+                
+
+                
+              </div>
+            </div>
+            
+  
+            </div>
+        </div>
+
+        
+        
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+          <div id="liveToast" class="toast align-items-center text-bg-success" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+              <div class="toast-body">
+                {{Msg}}
+              </div>
+              <button type="button" class="btn-close btn-close-white me-2 m-auto toastBtn" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <footer class="text-center py-3" style="background-color:#acacac68;">
+        © 2025 Copyright: <a class="text-reset fw-bold" href="#">HinaM</a>
+      </footer>
+      
+      
+
+      
+
+      
+      
+
+        
+      
+    </div>
+
+    
+
+</body>
+<script type="module" src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</html>

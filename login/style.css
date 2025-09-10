@@ -1,0 +1,88 @@
+:root {
+    --brand-color: #183145;
+    --brand-shadow-color: #1831453a;
+    --brand-hover-color: #404a53;
+    --background: #ebe9ea;
+    --text-color: #f7f7f7;
+    --background-color: #f8f9fa;
+    --deco-color: #c59195;
+    --deco-hover-color: #b28689;
+    --nav-h: 56px;     /* 預設 navbar 高度 */
+    --foot-h: 56px; 
+}
+nav{
+    background-color: var(--brand-color);
+}
+nav li:hover,.navbar .dropdown-item:hover,.nav-item:hover{
+    background-color: var( --brand-hover-color);
+}
+nav li a{
+    color: var(--text-color) !important;
+}
+.navbar-toggler,.navbar-toggler:hover,.navbar-toggler:focus,
+.toastBtn,.toastBtn:hover,.toastBtn:focus{
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+.dropdown-menu{
+    background-color: var(--brand-color) !important;
+    border: none !important;
+}
+.page-main{
+    min-height: calc(100vh - 60px);
+    padding-top: 56px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--background-color);
+}
+input{
+    border: var(--deco-hover-color) 1px solid !important;
+    outline: none !important;
+    box-shadow: none !important;
+    transition: all 0.3s ease-in-out;
+}
+input:focus{
+    box-shadow: 0 0 8px var(--deco-hover-color) !important; 
+}
+.go-btn{
+    background-color: var(--deco-color) !important;
+    color: #fff !important;
+    transition: all 0.3s ease-in-out;
+    border: 1px solid var(--deco-color) !important;
+}
+.go-btn:hover{
+    background-color: var(--deco-hover-color) !important;
+    border: 1px solid var(--deco-hover-color) !important;
+}
+.go-btn:focus{
+    box-shadow: 0 0 8px var(--deco-hover-color) !important; 
+}
+.form-check-input:checked {
+    background-color: var(--deco-hover-color) !important;
+    border-color: var(--deco-hover-color) !important;
+}
+.circleGroup{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+}
+.circleGroup .circle{
+    width: 23%;
+    cursor: pointer;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.circleGroup .circle i{
+    font-size: 20px;
+    padding: 10px 0;
+    color: #fff;
+}
+footer{
+    height: 60px;
+}
