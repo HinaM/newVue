@@ -13,12 +13,15 @@ new Vue({
   methods: {
     getBadgeClass(cls) {
       switch(cls) {
-        case '程式設計': return 'bg-primary';
-        case '藝術':   return 'bg-danger';
-        case '語言':   return 'bg-success';
-        case '人文':   return 'bg-warning';
+        case '程式設計': return 'bg-prom';
+        case '藝術':   return 'bg-art';
+        case '語言':   return 'bg-lang';
+        case '人文':   return 'bg-peo';
         default:       return 'bg-secondary';
       }
+    },
+    getPeople(peo,rank) {
+      return peo > 200 && rank > 3.5 ? true : false;
     },
     // 點 badge 也只改 selectClass
     filterByClass(className) {
